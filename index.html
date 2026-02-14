@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 İstanbul Ramazan İmsakiyesi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; color: #1a202c; font-family: 'Inter', sans-serif; }
+        .header-font { font-family: 'Playfair Display', serif; }
+        .imsakiye-card { background: white; border-top: 12px solid #b4941f; box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        
+        /* Baskı Ayarları */
+        @media print {
+            @page { size: A4; margin: 0; }
+            body { background: white; padding: 0; }
+            .no-print { display: none !important; }
+            .imsakiye-card { box-shadow: none; border: none; width: 100%; max-width: 100%; margin: 0; }
+            .scroll-area { max-height: none !important; overflow: visible !important; }
+            table { font-size: 11pt; }
+            th { background-color: #f1f5f9 !important; -webkit-print-color-adjust: exact; }
+        }
+
+        table { width: 100%; border-collapse: collapse; }
+        th { background-color: #f1f5f9; color: #b4941f; position: sticky; top: 0; z-index: 10; padding: 12px; }
+        td { padding: 10px; border-bottom: 1px solid #edf2f7; text-align: center; }
+        tr:nth-child(even) { background-color: #fcfcfc; }
+        .iftar-col { color: #e53e3e; font-weight: 800; }
+        .today-highlight { background-color: #fff9c4 !important; border: 2px solid #b4941f; }
+        #countdown-box { background: #1a365d; color: #f6e05e; border-radius: 12px; }
+    </style>
+</head>
+<body class="py-10 px-4">
+
+    <div id="print-area" class="max-w-4xl mx-auto imsakiye-card rounded-2xl overflow-hidden">
+        
+        <div class="p-8 text-center border-b border-gray-100">
+            <h1 class="header-font text-5xl text-[#b4941f] mb-2 uppercase tracking-tight">İSTANBUL</h1>
+            <p class="text-gray-500 tracking-[0.3em] uppercase text-xs font-bold italic">2026 / Hicri 1447</p>
+            
+            <div id="countdown-box" class="mt-6 p-5 shadow-inner no-print">
+                <p class="text-xs uppercase text-white opacity-70 mb-1 font-bold tracking-widest">İftara Kalan Süre</p>
+                <div id="timer" class="text-4xl font-black tabular-nums">00:00:00</div>
+            </div>
+        </div>
+
+        <div class="scroll-area overflow-x-auto" style="max-height: 550px; overflow-y: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ramazan</th>
+                        <th>Tarih</th>
+                        <th>İmsak</th>
+                        <th>Güneş</th>
+                        <th>Öğle</th>
+                        <th>İkindi</th>
+                        <th>İftar</th>
+                        <th>Yatsı</th>
+                    </tr>
+                </thead>
+                <tbody id="imsakiye-body">
+                    </tbody>
+            </table>
+        </div>
+
+        <div class="p-8 bg-gray-50 text-center border-t">
+            <p class="text-gray-600 italic text-sm mb-6">"Ey iman edenler! Kötülüklerden sakınasınız diye oruç, sizden öncekilere farz kılındığı gibi size de farz kılındı." (Bakara 183)</p>
+            
+            <div class="flex flex-col md:flex-row justify-center gap-4 no-print">
+                <button onclick="window.print()" class="bg-[#b4941f] text-white px-8 py-4 rounded-xl font-bold hover:bg-[#967a19] transition-all shadow-lg flex items-center justify-center gap-2">
+                    <span>🖨️ PDF Kaydet / Yazdır</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ramazanData = [
+            {r:1, t:"19 Şub Per", im:"06:18", gn:"07:42", og:"13:21", ik:"16:19", if:"18:54", yt:"20:12"},
+            {r:2, t:"20 Şub Cum", im:"06:17", gn:"07:41", og:"13:21", ik:"16:20", if:"18:55", yt:"20:13"},
+            {r:3, t:"21 Şub Cmt", im:"06:15", gn:"07:39", og:"13:21", ik:"16:21", if:"18:56", yt:"20:14"},
+            {r:4, t:"22 Şub Paz", im:"06:14", gn:"07:38", og:"13:21", ik:"16:22", if:"18:57", yt:"20:15"},
+            {r:5, t:"23 Şub Pzt", im:"06:13", gn:"07:36", og:"13:21", ik:"16:23", if:"18:59", yt:"20:17"},
+            {r:6, t:"24 Şub Sal", im:"06:11", gn:"07:35", og:"13:21", ik:"16:24", if:"19:00", yt:"20:18"},
+            {r:7, t:"25 Şub Çar", im:"06:10", gn:"07:33", og:"13:21", ik:"16:25", if:"19:01", yt:"20:19"},
+            {r:8, t:"26 Şub Per", im:"06:08", gn:"07:32", og:"13:21", ik:"16:26", if:"19:02", yt:"20:20"},
+            {r:9, t:"27 Şub Cum", im:"06:07", gn:"07:30", og:"13:20", ik:"16:27", if:"19:03", yt:"20:21"},
+            {r:10, t:"28 Şub Cmt", im:"06:05", gn:"07:29", og:"13:20", ik:"16:28", if:"19:04", yt:"20:23"},
+            {r:11, t:"01 Mar Paz", im:"06:04", gn:"07:27", og:"13:20", ik:"16:29", if:"19:06", yt:"20:24"},
+            {r:12, t:"02 Mar Pzt", im:"06:02", gn:"07:26", og:"13:20", ik:"16:30", if:"19:07", yt:"20:25"},
+            {r:13, t:"03 Mar Sal", im:"06:01", gn:"07:24", og:"13:20", ik:"16:31", if:"19:08", yt:"20:26"},
+            {r:14, t:"04 Mar Çar", im:"05:59", gn:"07:22", og:"13:19", ik:"16:32", if:"19:09", yt:"20:27"},
+            {r:15, t:"05 Mar Per", im:"05:57", gn:"07:21", og:"13:19", ik:"16:33", if:"19:10", yt:"20:29"},
+            {r:16, t:"06 Mar Cum", im:"05:56", gn:"07:19", og:"13:19", ik:"16:33", if:"19:11", yt:"20:30"},
+            {r:17, t:"07 Mar Cmt", im:"05:54", gn:"07:18", og:"13:19", ik:"16:34", if:"19:12", yt:"20:31"},
+            {r:18, t:"08 Mar Paz", im:"05:52", gn:"07:16", og:"13:18", ik:"16:35", if:"19:13", yt:"20:32"},
+            {r:19, t:"09 Mar Pzt", im:"05:51", gn:"07:14", og:"13:18", ik:"16:36", if:"19:15", yt:"20:34"},
+            {r:20, t:"10 Mar Sal", im:"05:49", gn:"07:13", og:"13:18", ik:"16:37", if:"19:16", yt:"20:35"},
+            {r:21, t:"11 Mar Çar", im:"05:47", gn:"07:11", og:"13:18", ik:"16:38", if:"19:17", yt:"20:36"},
+            {r:22, t:"12 Mar Per", im:"05:46", gn:"07:09", og:"13:17", ik:"16:38", if:"19:18", yt:"20:37"},
+            {r:23, t:"13 Mar Cum", im:"05:44", gn:"07:08", og:"13:17", ik:"16:39", if:"19:19", yt:"20:39"},
+            {r:24, t:"14 Mar Cmt", im:"05:42", gn:"07:06", og:"13:17", ik:"16:40", if:"19:20", yt:"20:40"},
+            {r:25, t:"15 Mar Paz", im:"05:40", gn:"07:04", og:"13:17", ik:"16:41", if:"19:21", yt:"20:41"},
+            {r:26, t:"16 Mar Pzt", im:"05:39", gn:"07:03", og:"13:16", ik:"16:41", if:"19:22", yt:"20:42"},
+            {r:27, t:"17 Mar Sal", im:"05:37", gn:"07:01", og:"13:16", ik:"16:42", if:"19:24", yt:"20:44"},
+            {r:28, t:"18 Mar Çar", im:"05:35", gn:"06:59", og:"13:16", ik:"16:43", if:"19:25", yt:"20:45"},
+            {r:29, t:"19 Mar Per", im:"05:33", gn:"06:58", og:"13:15", ik:"16:43", if:"19:26", yt:"20:46"},
+            {r:30, t:"20 Mar Cum", im:"05:32", gn:"06:56", og:"13:15", ik:"16:44", if:"19:27", yt:"20:48"}
+        ];
+
+        const tbody = document.getElementById('imsakiye-body');
+        ramazanData.forEach(item => {
+            const row = `<tr>
+                <td class="font-bold text-gray-400">${item.r}</td>
+                <td class="text-sm font-medium">${item.t}</td>
+                <td class="font-bold">${item.im}</td>
+                <td>${item.gn}</td>
+                <td>${item.og}</td>
+                <td>${item.ik}</td>
+                <td class="iftar-col text-lg">${item.if}</td>
+                <td>${item.yt}</td>
+            </tr>`;
+            tbody.innerHTML += row;
+        });
+
+        function updateTimer() {
+            const now = new Date();
+            const target = new Date();
+            // Bugün 14 Şubat 2026, Ramazan 19 Şubat'ta başlıyor. 
+            // Şimdilik test için saati 18:54'e kuruyoruz.
+            target.setHours(18, 54, 0);
+
+            let diff = target - now;
+            if (diff < 0) {
+                document.getElementById('timer').innerHTML = "İFTAR VAKTİ";
+                return;
+            }
+
+            const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const m = Math.floor((diff / 1000 / 60) % 60);
+            const s = Math.floor((diff / 1000) % 60);
+            document.getElementById('timer').innerHTML = 
+                `${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+    </script>
+</body>
+</html>
